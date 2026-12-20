@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2322c55e'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='34' fill='%2306110c'>A</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <!-- Login -->
+  <div id="login" class="login">
+    <div class="login-card">
+      <div class="lg-logo">A</div>
+      <h1>Admin Panel</h1>
+      <p>Sign in with your admin Google account to edit the portfolio.</p>
+      <button class="btn primary full" id="loginBtn" disabled><i data-lucide="log-in"></i> Sign in with Google</button>
+      <button class="btn ghost full hidden" id="switchBtn" style="margin-top:10px"><i data-lucide="repeat"></i> Use another Google account</button>
+      <p class="err ok" id="loginErr">Checking login…</p>
+      <a href="index.html" class="back">← Back to website</a>
+      <script>
+        // The admin panel cannot run from a double-clicked file — it needs a web address.
+        if (location.protocol === "file:") document.getElementById("loginErr").outerHTML =
+          '<p class="err">This page was opened as a file. The admin panel only works on your live site (e.g. yoursite.vercel.app/admin) or a local server — not by double-clicking admin.html.</p>';
+      </script>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <aside class="side" id="side">
+      <div class="side-top"><a href="index.html" class="logo">Hamid<b>.</b></a><span class="pill">Admin</span></div>
+      <nav id="menu"></nav>
+      <div class="side-user" id="sideUser"></div>
+    </aside>
+    <div class="side-bg" id="sideBg"></div>
+    <div class="main">
+      <header class="top">
+        <button class="icon-btn menu-btn" id="menuBtn"><i data-lucide="menu"></i></button>
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="top-actions">
+          <a href="index.html" target="_blank" class="btn ghost sm"><i data-lucide="external-link"></i><span>View site</span></a>
+          <button class="btn primary sm" id="saveBtn"><i data-lucide="save"></i><span>Save changes</span></button>
+        </div>
+      </header>
+      <div class="banner hidden" id="previewBanner">Preview mode — you are not signed in, so changes cannot be saved.</div>
+      <section class="content" id="content"><div class="empty">Loading…</div></section>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

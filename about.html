@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Hamid Hossen</title>
+  <meta name="description" content="Portfolio of Hamid Hossen, Graphic Designer & Video Editor from Chattogram, Bangladesh." />
+  <meta name="theme-color" content="#06110c" />
+  <meta property="og:title" content="About — Hamid Hossen" />
+  <meta property="og:description" content="Portfolio of Hamid Hossen, Graphic Designer & Video Editor from Chattogram, Bangladesh." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2322c55e'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='900' font-size='30' fill='%2306110c'>HH</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+  <link rel="preconnect" href="https://firestore.googleapis.com" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body data-page="about">
+  <div class="curtain is-cover" id="curtain"><div class="curtain-label"><span>About</span></div></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-blob b1" aria-hidden="true"></div>
+  <div class="bg-blob b2" aria-hidden="true"></div>
+  <div id="progress"></div>
+
+  <main>    <section class="phero">
+      <div class="container">
+        <div class="crumb reveal"><a href="index.html">Home</a><span>/</span><span>About</span></div>
+        <div class="phero-row">
+          <h1 data-split data-tx="about.pageTitle">About <em>me</em></h1>
+          
+        </div>
+        <p class="reveal" data-tx="about.pageText">Graphic designer and video editor from Chattogram, telling stories with visuals.</p>
+      </div>
+    </section>
+    <section class="section tight" data-section="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo reveal" id="aboutPhoto">
+            <div class="ap-frame"><img id="aboutImg" alt="Hamid Hossen" referrerpolicy="no-referrer" decoding="async" /></div>
+            <div class="ap-badge"><span class="ic"><i data-lucide="sparkles"></i></span><div><b id="apBadge"></b><small id="apBadgeSub"></small></div></div>
+          </div>
+          <div>
+            <span class="eyebrow reveal" data-tx="about.eyebrow">Who I am</span>
+            <p class="about-big reveal" id="aboutTitle"></p>
+            <p class="lead reveal" id="aboutText"></p>
+            <div class="facts reveal">
+              <div class="fact"><i data-lucide="user"></i><div><span>Name</span><b id="fName"></b></div></div>
+              <div class="fact"><i data-lucide="map-pin"></i><div><span>Location</span><b id="fLoc"></b></div></div>
+              <div class="fact"><i data-lucide="mail"></i><div><span>Email</span><b id="fEmail"></b></div></div>
+              <div class="fact"><i data-lucide="languages"></i><div><span>Languages</span><b id="fLang"></b></div></div>
+            </div>
+            <div class="hero-actions reveal" style="margin-top:28px">
+              <a href="contact.html" class="btn btn-primary"><span class="roll"><span data-t="Hire me" data-tx="about.hireBtn">Hire me</span></span> <i data-lucide="arrow-right" class="arr"></i></a>
+              <a href="experience.html" class="btn btn-ghost"><i data-lucide="milestone"></i> <span data-tx="about.xpBtn">See my experience</span></a>
+              <a href="cv.html" class="btn btn-ghost" id="heroCv"><i data-lucide="file-text"></i> <span data-tx="about.cvBtn">View CV</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="stats reveal" id="stats"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="skills">
+      <div class="container skills-grid">
+        <div>
+          <span class="eyebrow reveal" data-tx="about.skillsEyebrow">Skills & tools</span>
+          <h2 class="title sm" data-split data-tx="about.skillsTitle">Tools I <em>master</em></h2>
+          <p class="lead reveal" style="margin-top:20px" data-tx="about.skillsText">From pixel-perfect print layouts to story-driven video edits — the software I use every day.</p>
+          <div class="tool-chips reveal" id="toolChips"></div>
+        </div>
+        <div class="bars" id="skillBars"></div>
+      </div>
+    </section>    <section class="cta">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <span class="eyebrow" data-tx="cta.eyebrow">Have a project in mind?</span>
+          <h2 data-split data-tx="cta.title">Let's create something <em>great</em></h2>
+          <p data-tx="cta.text">Posters, social media creatives, thumbnails or a full video edit — tell me what you need.</p>
+          <div class="btns">
+            <a href="contact.html" class="btn btn-primary"><span class="roll"><span data-t="Start a project" data-tx="cta.btn">Start a project</span></span> <i data-lucide="arrow-right" class="arr"></i></a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-ghost" data-wa><i data-lucide="message-circle"></i> <span data-tx="cta.btn2">WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
