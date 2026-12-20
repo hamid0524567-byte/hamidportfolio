@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamid Hossen — Graphic Designer & Video Editor</title>
+  <meta name="description" content="Portfolio of Hamid Hossen, Graphic Designer & Video Editor from Chattogram, Bangladesh." />
+  <meta name="theme-color" content="#06110c" />
+  <meta property="og:title" content="Hamid Hossen — Graphic Designer & Video Editor" />
+  <meta property="og:description" content="Portfolio of Hamid Hossen, Graphic Designer & Video Editor from Chattogram, Bangladesh." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2322c55e'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='900' font-size='30' fill='%2306110c'>HH</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+  <link rel="preconnect" href="https://firestore.googleapis.com" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body data-page="index">
+  <div class="curtain is-cover" id="curtain"><div class="curtain-label"><span>Hamid Hossen</span></div></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-blob b1" aria-hidden="true"></div>
+  <div class="bg-blob b2" aria-hidden="true"></div>
+  <div id="progress"></div>
+
+  <main>    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge reveal" id="availBadge"><span class="dot"></span><span id="availText">Available for freelance projects</span></div>
+          <p class="hero-name reveal" id="heroName">Hamid Hossen</p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-roles reveal"><span data-tx="home.rolesPrefix">I create</span> <b><span id="typed"></span><span class="caret">|</span></b></p>
+          <p class="hero-desc reveal" id="heroDesc"></p>
+          <div class="hero-actions reveal">
+            <a href="designs.html" class="btn btn-primary"><span class="roll"><span data-t="View my work" data-tx="home.ctaPrimary">View my work</span></span> <i data-lucide="arrow-right" class="arr"></i></a>
+            <a href="videos.html" class="btn btn-ghost"><i data-lucide="play"></i> <span data-tx="home.ctaSecondary">Watch videos</span></a>
+            <a href="cv.html" class="btn btn-ghost" id="heroCv"><i data-lucide="file-text"></i> <span data-tx="home.ctaCv">My CV</span></a>
+          </div>
+          <div class="hero-stats reveal" id="heroStats"></div>
+        </div>
+        <div class="hero-art intro" id="heroArt">
+          <div class="deco"></div>
+          <div class="hero-frame"><div class="inner"><img id="heroImg" alt="Hamid Hossen" referrerpolicy="no-referrer" /></div></div>
+          <div class="chip-f cf1"><span class="ic">Ps</span><div><b data-tx="home.chip1">Photoshop</b><small data-tx="home.chip1Sub">Design</small></div></div>
+          <div class="chip-f cf2"><span class="ic">Pr</span><div><b data-tx="home.chip2">Premiere</b><small data-tx="home.chip2Sub">Editing</small></div></div>
+          <div class="chip-f cf3"><span class="ic"><i data-lucide="award"></i></span><div><b id="chipProjects">350+</b><small>Projects</small></div></div>
+        </div>
+      </div>
+      <div class="scroll-hint"><i></i>Scroll</div>
+    </section>
+
+    <section class="marquee-wrap" data-section="tools"><div class="marquee"><div class="marquee-track" id="marquee"></div></div></section>
+
+    <section class="section" data-section="services">
+      <div class="container">
+        <div class="sec-head">
+          <div><span class="eyebrow reveal" data-tx="home.servicesEyebrow">What I do</span><h2 class="title" data-split data-tx="home.servicesTitle">Services I <em>offer</em></h2></div>
+          <p class="reveal" data-tx="home.servicesText">Creative solutions for brands, organisations and content creators — from a single poster to a full campaign.</p>
+        </div>
+        <div class="svc-list" id="svcList"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="designs">
+      <div class="container">
+        <div class="sec-head">
+          <div><span class="eyebrow reveal" data-tx="home.designsEyebrow">Graphic design work</span><h2 class="title" data-split data-tx="home.designsTitle">Selected <em>designs</em></h2></div>
+          <a href="designs.html" class="btn btn-ghost reveal"><span class="roll"><span data-t="View all designs" data-tx="home.designsBtn">View all designs</span></span> <i data-lucide="arrow-right" class="arr"></i></a>
+        </div>
+        <div class="dome reveal" id="dome"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="videos">
+      <div class="container">
+        <div class="sec-head">
+          <div><span class="eyebrow reveal" data-tx="home.videosEyebrow">Motion & video editing</span><h2 class="title" data-split data-tx="home.videosTitle">Latest <em>video</em> edits</h2></div>
+          <a href="videos.html" class="btn btn-ghost reveal"><span class="roll"><span data-t="All videos" data-tx="home.videosBtn">All videos</span></span> <i data-lucide="arrow-right" class="arr"></i></a>
+        </div>
+        <div class="cflow reveal" id="cflow"></div>
+        <div class="cf-nav" id="cfNav"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="process">
+      <div class="container">
+        <div class="sec-head">
+          <div><span class="eyebrow reveal" data-tx="home.processEyebrow">How I work</span><h2 class="title" data-split data-tx="home.processTitle">Simple <em>process</em></h2></div>
+          <p class="reveal" data-tx="home.processText">Clear steps, regular previews and on-time delivery.</p>
+        </div>
+        <div class="process-grid reveal" id="processGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="testimonials">
+      <div class="container">
+        <span class="eyebrow reveal" data-tx="home.testiEyebrow">Testimonials</span>
+        <div class="t-slider reveal"><div class="t-track" id="tTrack"></div></div>
+        <div class="t-nav" id="tNav"></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <div><span class="eyebrow reveal" data-tx="home.pricingEyebrow">Packages</span><h2 class="title" data-split data-tx="home.pricingTitle">Pick a <em>plan</em></h2></div>
+          <p class="reveal" data-tx="home.pricingText">Every project is different — message me for an exact quote.</p>
+        </div>
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>    <section class="cta">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <span class="eyebrow" data-tx="cta.eyebrow">Have a project in mind?</span>
+          <h2 data-split data-tx="cta.title">Let's create something <em>great</em></h2>
+          <p data-tx="cta.text">Posters, social media creatives, thumbnails or a full video edit — tell me what you need.</p>
+          <div class="btns">
+            <a href="contact.html" class="btn btn-primary"><span class="roll"><span data-t="Start a project" data-tx="cta.btn">Start a project</span></span> <i data-lucide="arrow-right" class="arr"></i></a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-ghost" data-wa><i data-lucide="message-circle"></i> <span data-tx="cta.btn2">WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
